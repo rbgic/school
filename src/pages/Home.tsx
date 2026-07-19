@@ -107,13 +107,13 @@ const Home = () => {
 
             <div className="flex flex-wrap justify-center gap-4">
               <a
-                href="/admissions"
+               
                 className="bg-accent px-6 py-3 text-white rounded-md text-base sm:text-lg hover:opacity-90 transition"
               >
                 Apply Now
               </a>
               <a
-                href="/about"
+               
                 className="border border-white px-6 py-3 text-white rounded-md text-base sm:text-lg hover:bg-white hover:text-black transition"
               >
                 Learn More
