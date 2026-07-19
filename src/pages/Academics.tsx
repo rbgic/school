@@ -1,6 +1,6 @@
 import React, { useState } from "react";
-import Lightbox from "react-image-lightbox";
-import "react-image-lightbox/style.css";
+import Lightbox from "yet-another-react-lightbox";
+import "yet-another-react-lightbox/styles.css";
 
 // Images
 import physics1 from "../assets/phisics.jpeg";
@@ -30,16 +30,15 @@ const galleryCategories = [
 ];
 
 const Academics: React.FC = () => {
-  const [lightboxOpen, setLightboxOpen] = useState(false);
   const [photoIndex, setPhotoIndex] = useState(0);
   const [currentCategory, setCurrentCategory] = useState(0);
+  const [open, setOpen] = useState(false);
 
   const category = galleryCategories[currentCategory];
 
   return (
     <section className="py-16 mt-8">
       <div className="max-w-6xl mx-auto px-4 text-center">
-
         {/* TITLE */}
         <h2 className="text-4xl font-bold mb-4 text-primary">
           Academics Gallery
@@ -49,6 +48,7 @@ const Academics: React.FC = () => {
           Explore student experiments and learning moments.
         </p>
 
+        {/* CATEGORY BUTTONS */}
         <div className="flex flex-wrap justify-center gap-4 mb-8">
           {galleryCategories.map((cat, idx) => (
             <button
@@ -68,20 +68,20 @@ const Academics: React.FC = () => {
           ))}
         </div>
 
+        {/* IMAGE GRID */}
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
           {category.images.map((img, idx) => (
             <div
               key={idx}
               className="rounded-xl overflow-hidden cursor-pointer"
-              onClick={(e) => {
-                e.stopPropagation(); // ✅ FIX GLITCH / REDIRECT ISSUE
+              onClick={() => {
                 setPhotoIndex(idx);
-                setLightboxOpen(true);
+                setOpen(true);
               }}
             >
               <img
                 src={img}
-                alt="gallery"
+                alt={`Gallery ${idx + 1}`}
                 className="w-full h-60 object-cover hover:scale-105 transition duration-300"
               />
             </div>
@@ -89,31 +89,15 @@ const Academics: React.FC = () => {
         </div>
 
         {/* LIGHTBOX */}
-        {lightboxOpen && (
-          <Lightbox
-            mainSrc={category.images[photoIndex]}
-            nextSrc={
-              category.images[(photoIndex + 1) % category.images.length]
-            }
-            prevSrc={
-              category.images[
-                (photoIndex + category.images.length - 1) %
-                  category.images.length
-              ]
-            }
-            onCloseRequest={() => setLightboxOpen(false)}
-            onMovePrevRequest={() =>
-              setPhotoIndex(
-                (photoIndex + category.images.length - 1) %
-                  category.images.length
-              )
-            }
-            onMoveNextRequest={() =>
-              setPhotoIndex((photoIndex + 1) % category.images.length)
-            }
-          />
-        )}
-
+        <Lightbox
+          open={open}
+          close={() => setOpen(false)}
+          index={photoIndex}
+          slides={category.images.map((img) => ({ src: img }))}
+          on={{
+            view: ({ index }) => setPhotoIndex(index),
+          }}
+        />
       </div>
     </section>
   );
