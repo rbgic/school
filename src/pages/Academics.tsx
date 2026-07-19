@@ -1,6 +1,6 @@
 import React, { useState } from "react";
-import Lightbox from "react-image-lightbox";
-import "react-image-lightbox/style.css";
+import Lightbox from "yet-another-react-lightbox";
+import "yet-another-react-lightbox/styles.css";
 
 // Images
 import physics1 from "../assets/phisics.jpeg";
@@ -91,26 +91,13 @@ const Academics: React.FC = () => {
         {/* LIGHTBOX */}
         {lightboxOpen && (
           <Lightbox
-            mainSrc={category.images[photoIndex]}
-            nextSrc={
-              category.images[(photoIndex + 1) % category.images.length]
-            }
-            prevSrc={
-              category.images[
-                (photoIndex + category.images.length - 1) %
-                  category.images.length
-              ]
-            }
-            onCloseRequest={() => setLightboxOpen(false)}
-            onMovePrevRequest={() =>
-              setPhotoIndex(
-                (photoIndex + category.images.length - 1) %
-                  category.images.length
-              )
-            }
-            onMoveNextRequest={() =>
-              setPhotoIndex((photoIndex + 1) % category.images.length)
-            }
+            open={lightboxOpen}
+            close={() => setLightboxOpen(false)}
+            slides={category.images.map((img) => ({ src: img }))}
+            index={photoIndex}
+            on={{
+              view: ({ index }) => setPhotoIndex(index),
+            }}
           />
         )}
 
