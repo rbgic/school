@@ -20,24 +20,14 @@ interface Teacher {
 
 const teachers: Teacher[] = [
   {
-    name: "Dr. Ananya Sharma",
-    role: "Principal",
+    name: "Rajkumar Baranwal",
+    role: "Director",
     image: "https://randomuser.me/api/portraits/women/44.jpg",
   },
   {
-    name: "Ms. Kavita Rao",
-    role: "Mathematics",
+    name: "Sunita Baranwal",
+    role: "Director",
     image: "https://randomuser.me/api/portraits/women/68.jpg",
-  },
-  {
-    name: "Mrs. Neha Verma",
-    role: "Science",
-    image: "https://randomuser.me/api/portraits/women/65.jpg",
-  },
-  {
-    name: "Ms. Pooja Mehta",
-    role: "English Literature",
-    image: "https://randomuser.me/api/portraits/women/75.jpg",
   },
 ]
 

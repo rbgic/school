@@ -84,7 +84,7 @@ const News = () => {
 
                   <div>
                     <h4 className="font-semibold text-gray-800">
-                      Evergreen Girls Academy
+                      Rajendra Baranwal Girls Inter collage
                     </h4>
                     <p className="text-sm text-gray-500">School Updates</p>
                   </div>
